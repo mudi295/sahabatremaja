@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+
+@import '@fontsource/plus-jakarta-sans/300.css';
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/plus-jakarta-sans/800.css';
+@import '@fontsource/plus-jakarta-sans/400-italic.css';
+@import 'aos/dist/aos.css';
+@import 'leaflet/dist/leaflet.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    /* Display + body typography (self-hosted via @fontsource, bundled by Vite) */
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    /* ---- Sahabat Remaja palette (MP174) ---- */
+    /* Primary — Fibonacci Blue */
+    --color-brand-950: #081a44;
+    --color-brand-900: #112358;
+    --color-brand-800: #14306f;
+    --color-brand-700: #004499;   /* Fright Night — secondary / action */
+    --color-brand-600: #0159bf;
+    --color-brand-500: #0192c6;   /* Dynamic Blue — accent */
+    --color-brand-400: #37a9d8;
+    --color-brand-300: #85c4e8;
+    --color-brand-200: #d4eaff;   /* Veiling Waterfalls — surface tint */
+    --color-brand-100: #e8f3ff;
+    --color-brand-50:  #f4f9ff;
+
+    /* Lemon Pie — spark / CTA on dark only */
+    --color-lemon-500: #f1ff62;
+    --color-lemon-400: #f5ff8a;
+
+    /* Neutral base */
+    --color-surface: #f4f5fa;   /* White Solid */
+    --color-ink: #112358;
+}
+
+/* Base */
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-surface);
+    color: #1b2440;
+    -webkit-font-smoothing: antialiased;
+}
+
+[x-cloak] { display: none !important; }
+
+/* Reduced motion: honor user preference across AOS + custom animations */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+    [data-aos] { opacity: 1 !important; transform: none !important; }
+}
+
+/* ---- Reusable utility layer ---- */
+@layer utilities {
+    /* Magnetic / lift button */
+    .btn-spark {
+        background-color: var(--color-lemon-500);
+        color: var(--color-brand-950);
+        transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s;
+    }
+    .btn-spark:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px -8px rgba(17,35,88,.35);
+    }
+    .btn-solid {
+        background-color: var(--color-brand-700);
+        color: #fff;
+        transition: transform .25s cubic-bezier(.22,1,.36,1), background-color .25s;
+    }
+    .btn-solid:hover {
+        transform: translateY(-2px);
+        background-color: var(--color-brand-800);
+    }
+
+    /* Glass card */
+    .glass {
+        background: rgba(255,255,255,.72);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255,255,255,.6);
+    }
+
+    /* Floating card tilt on hover */
+    .card-float {
+        transition: transform .4s cubic-bezier(.22,1,.36,1), box-shadow .4s;
+    }
+    .card-float:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 24px 48px -20px rgba(17,35,88,.28);
+    }
+
+    /* Animated gradient band */
+    .gradient-brand {
+        background: linear-gradient(120deg, #112358, #004499 45%, #0192c6);
+    }
+
+    /* Progress ring track helper */
+    .quota-track { stroke: var(--color-brand-200); }
+    .quota-fill  { stroke: var(--color-brand-500); }
+}
+
+/* Floating keyframe for ambient objects */
+@keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+}
+.animate-floaty { animation: floaty 6s ease-in-out infinite; }
+
+/* Slow spin for ambient rings */
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.animate-spin-slow { animation: spin-slow 24s linear infinite; }
